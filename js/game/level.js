@@ -4,6 +4,7 @@ import Player from "./player.js"
 import Platform from "./platform.js"
 import Enemy from "./enemy.js"
 import Collectible from "./collectible.js"
+import HealthBar from "./healthBar.js"
 import {Images} from "../engine/resources.js"
 
 class Level extends Game
@@ -41,8 +42,8 @@ class Level extends Game
         }
         
         let enemies = [
-            new Enemy(300, canvasHeight-90, 35, 50, 'red', Images.enemy),
-            new Enemy(720, canvasHeight-90, 35, 50, 'red', Images.enemy),
+            new Enemy(300, canvasHeight-120, 35, 50, 'red', Images.enemy, 100),
+            new Enemy(660, canvasHeight-90, 35, 50, 'red', Images.enemy, 100),
             
             
         ];
@@ -50,7 +51,15 @@ class Level extends Game
         {
           
             this.addGameObject(e);
+           
+            e.healthBar = new HealthBar(0, -15, 35, 10, e.health, e, 'red');
+            this.addGameObject(e.healthBar);
+            
+       
         }
+        let playerHealthBar = new HealthBar(10,10, 250, 20, 100,this.camera, 'yellow');
+        this.addGameObject(playerHealthBar);
+        this.player.setHealthBar(playerHealthBar);
         this.addGameObject(this.player);
     }
 }

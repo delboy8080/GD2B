@@ -3,6 +3,8 @@ import Renderer from "../engine/renderer.js";
 import Physics from "../engine/physics.js";
 import Input from "../engine/input.js";
 import ParticleSystem from "../engine/particleSystem.js"
+import Projectile from "./projectile.js"
+import {Images} from "../engine/resources.js"
 class Player extends GameObject
 {
     constructor(x, y, img)
@@ -12,7 +14,7 @@ class Player extends GameObject
         this.addComponent(this.renderer);
         this.addComponent(new Physics({x:0, y:0}, {x:0, y:0}));
         this.addComponent(new Input());
-        
+        this.tag = "player";
         this.speed = 100;
         this.direction=-1;
         
@@ -21,8 +23,34 @@ class Player extends GameObject
         this.jumpForce = 300;
         this.jumpTime = 1;
         this.jumpTimer = 0;
+        this.health = 100;
+        this.healthbar = null;
+        this.coolDownTimer = 0.5;
+        this.coolDownValue = 0.5;
     }
-    
+    fire()
+    {
+        if(this.coolDownTimer > this.coolDownValue)
+        {
+            this.coolDownTimer = 0;
+            let renderer = this.getComponent(Renderer);
+            this.game.addGameObject( new Projectile(this.x + renderer.width/2,
+            this.y + renderer.height/2, {x:150*-this.direction,y:0}, Images.enemyProjectile, this));
+        }
+    }
+    setHealthBar(hb)
+    {
+        this.healthbar = hb;
+    }
+    updateHealthBar(newValue)
+    {
+        this.healthbar.setCurrentHealth(newValue);
+    }
+    hit()
+    {
+        this.health -=10;
+        this.updateHealthBar(this.health);
+    }
     update(deltaTime)
     {
         const physics = this.getComponent(Physics);
@@ -45,6 +73,10 @@ class Player extends GameObject
         if(input.isKeyDown('Space') && this.isOnPlatform)
         {
             this.startJump();
+        }
+        if(input.isKeyDown('Enter'))
+        {
+            this.fire();
         }
         if(this.isJumping)
         {
@@ -73,6 +105,7 @@ class Player extends GameObject
                 this.game.removeGameObject(c);
             }
         }
+        this.coolDownTimer += deltaTime;
         super.update(deltaTime);
     }
     

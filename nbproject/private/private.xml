@@ -3,12 +3,16 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/xampp/htdocs/GD2b/js/start.js</file>
+            <file>file:/C:/xampp/htdocs/GD2b/js/game/enemy.js</file>
             <file>file:/C:/xampp/htdocs/GD2b/js/game/level.js</file>
-            <file>file:/C:/xampp/htdocs/GD2b/js/game/player.js</file>
-            <file>file:/C:/xampp/htdocs/GD2b/js/game/platform.js</file>
-            <file>file:/C:/xampp/htdocs/GD2b/js/game/collectible.js</file>
+            <file>file:/C:/xampp/htdocs/GD2b/resources/images/player/player.png</file>
             <file>file:/C:/xampp/htdocs/GD2b/js/engine/resources.js</file>
+            <file>file:/C:/xampp/htdocs/GD2b/js/game/projectile.js</file>
+            <file>file:/C:/xampp/htdocs/GD2b/js/engine/ui.js</file>
+            <file>file:/C:/xampp/htdocs/GD2b/js/game/healthBar.js</file>
+            <file>file:/C:/xampp/htdocs/GD2b/js/engine/gameobject.js</file>
+            <file>file:/C:/xampp/htdocs/GD2b/js/engine/game.js</file>
+            <file>file:/C:/xampp/htdocs/GD2b/js/game/player.js</file>
         </group>
     </open-files>
 </project-private>
