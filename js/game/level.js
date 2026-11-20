@@ -5,6 +5,7 @@ import Platform from "./platform.js"
 import Enemy from "./enemy.js"
 import Collectible from "./collectible.js"
 import HealthBar from "./healthBar.js"
+import PlayerUI from "./PlayerUI.js"
 import {Images} from "../engine/resources.js"
 
 class Level extends Game
@@ -61,6 +62,8 @@ class Level extends Game
         this.addGameObject(playerHealthBar);
         this.player.setHealthBar(playerHealthBar);
         this.addGameObject(this.player);
+        this.playerUI = new PlayerUI(this.canvas.width-100,10);
+        this.addGameObject(this.playerUI);
     }
 }
 

@@ -27,6 +27,7 @@ class Player extends GameObject
         this.healthbar = null;
         this.coolDownTimer = 0.5;
         this.coolDownValue = 0.5;
+        this.score = 0;
     }
     fire()
     {
@@ -101,6 +102,7 @@ class Player extends GameObject
         {
             if(physics.isColliding(c.getComponent(Physics)))
             {
+                this.score +=10;
                 this.emitParticles(c);
                 this.game.removeGameObject(c);
             }

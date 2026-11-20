@@ -32,23 +32,28 @@ class Game {
   }
 
 
-    hide(event) {
-        this.pause = !this.pause;
-        if (!this.pause) {
-            this.lastFrameTime = performance.now();
-        }
+hide(event) {
+    this.pause = !this.pause;
+    if (!this.pause) {
+        this.lastFrameTime = performance.now();
     }
+}
   // This method starts the game loop.
   start() {
     this.isRunning = true;
     requestAnimationFrame((timestamp) => this.gameLoop(timestamp));
+    console.log(this.deltaTime); 
   }
 
   // The main game loop, which is called once per frame.
   gameLoop(currentFrameTime) {
+    
     // Calculate the time passed since the last frame.
-    this.deltaTime = (currentFrameTime - this.lastFrameTime) / 1000;
-    // Update the last frame time.
+    if(this.lastFrameTime != 0)
+    {
+        this.deltaTime = (currentFrameTime - this.lastFrameTime) / 1000;
+    }
+   // Update the last frame time.
     this.lastFrameTime = currentFrameTime;
 
     // Update all game objects and the camera.
