@@ -7,7 +7,8 @@ import Collectible from "./collectible.js"
 import HealthBar from "./healthBar.js"
 import PlayerUI from "./PlayerUI.js"
 import {Images} from "../engine/resources.js"
-
+import Button from "./Button.js";
+import Checkpoint from "./Checkpoint.js";
 class Level extends Game
 {
     constructor(canvas)
@@ -15,7 +16,7 @@ class Level extends Game
         super(canvas);
           let canvasHeight = this.canvas.height;
       
-        this.player = new Player(10, 60, Images.player);
+        this.player = new Player(10, 60, Images.player, canvasHeight);
         this.camera.target = this.player;
         this.camera.confiner= new Confiner(0, 0, 2000, canvasHeight);
         
@@ -23,6 +24,8 @@ class Level extends Game
             new Platform(0, canvasHeight-40, 500, 32, 'green', Images.tile),
             new Platform(600, canvasHeight-40, 200, 32, 'green', Images.tile),
             new Platform(0, canvasHeight-200, 300, 32, 'green', Images.tile),
+            new Platform(900, canvasHeight-40, 300, 32, 'green', Images.tile),
+            new Platform(1300, canvasHeight-40, 300, 32, 'green', Images.tile),
         ];
         
         for(const p of platforms)
@@ -32,11 +35,19 @@ class Level extends Game
         
         let collectibles = [
             new Collectible(50, this.canvas.height-80, 30,30, 'yellow', Images.collectible),
-            new Collectible(700, this.canvas.height-80, 30,30, 'yellow', Images.collectible)
-            
-            
+            new Collectible(700, this.canvas.height-80, 30,30, 'yellow', Images.collectible)   
         ];
         for(const c of collectibles)
+        {
+          
+            this.addGameObject(c);
+        }
+        
+         let checkpoints = [
+            new Checkpoint(915, this.canvas.height-90, 40,50, 'gold', Images.checkpoint),
+            new Checkpoint(1315, this.canvas.height-90, 40,50, 'gold', Images.checkpoint)   
+        ];
+        for(const c of checkpoints)
         {
           
             this.addGameObject(c);
@@ -64,6 +75,7 @@ class Level extends Game
         this.addGameObject(this.player);
         this.playerUI = new PlayerUI(this.canvas.width-100,10);
         this.addGameObject(this.playerUI);
+        this.addGameObject(new Button(this.canvas.width/2-50, 10, 100, 30,))
     }
 }
 

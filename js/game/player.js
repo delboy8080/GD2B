@@ -7,7 +7,7 @@ import Projectile from "./projectile.js"
 import {Images} from "../engine/resources.js"
 class Player extends GameObject
 {
-    constructor(x, y, img)
+    constructor(x, y, img, gl)
     {
         super(x,y);
         this.renderer = new Renderer('blue', 35,50, img);
@@ -28,6 +28,8 @@ class Player extends GameObject
         this.coolDownTimer = 0.5;
         this.coolDownValue = 0.5;
         this.score = 0;
+        this.lastCheckpoint = {x:x, y:y};
+        this.groundLevel = gl;
     }
     fire()
     {
@@ -51,6 +53,19 @@ class Player extends GameObject
     {
         this.health -=10;
         this.updateHealthBar(this.health);
+        if(this.health <= 0)
+        {
+            this.die();
+        }
+    }
+    die()
+    {
+        this.x = this.lastCheckpoint.x;
+        this.y = this.lastCheckpoint.y;
+        this.health = 100;
+        this.updateHealthBar(this.health);
+        
+        
     }
     update(deltaTime)
     {
@@ -107,8 +122,30 @@ class Player extends GameObject
                 this.game.removeGameObject(c);
             }
         }
+        
+        let checkpoints = this.game.gameObjects.filter((obj)=> obj.tag == "checkpoint");
+        for(const c of checkpoints)
+        {
+            if(physics.isColliding(c.getComponent(Physics)))
+            {
+                this.lastCheckpoint = {x: c.x, y: c.y-this.getComponent(Renderer).height};
+            }
+        }
+        
+         let enemies = this.game.gameObjects.filter((obj)=> obj.tag == "enemy");
+        for(const e of enemies)
+        {
+            if(physics.isColliding(e.getComponent(Physics)))
+            {
+                this.die();
+            }
+        }
         this.coolDownTimer += deltaTime;
         super.update(deltaTime);
+        if(this.y > this.groundLevel)
+        {
+            this.die();
+        }
     }
     
     startJump()

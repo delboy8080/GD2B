@@ -6,7 +6,7 @@ class Button extends GameObject
     constructor(x, y, w, h, col, text)
     {
         super(x, y);
-        this.addComponent(new Renderer('skyblue', w, h));
+        this.addComponent(new Renderer(w, h));
         this.width = w;
         this.height = h;
         this.color = col;
@@ -18,7 +18,6 @@ class Button extends GameObject
     draw(ctx)
     {
         
-        super.draw(ctx);
         let cam = this.game.camera;
         ctx.fillStyle = this.color;
         ctx.fillRect(cam.x+this.x, cam.y + this.y, this.width, this.height);
@@ -27,6 +26,7 @@ class Button extends GameObject
         ctx.fillStyle = "white";
         let metrics = ctx.measureText(this.text);
         let fontHeight = metrics.fontBoundingBoxAscent + metrics.fontBoundingBoxDescent;
+        ctx.textBaseline= "bottom";
         ctx.fillText(this.text, cam.x+this.x+this.width/2, cam.y + this.y+(fontHeight)); 
     }
     
@@ -46,6 +46,10 @@ class Button extends GameObject
                 //document.('click', this.click.bind(this), false);
                 const level = new Level(this.game.canvas.id);
                 level.start();
+            }
+            else if(this.text == "Pause")
+            {
+                this.game.setPause();
             }
         }
     }
