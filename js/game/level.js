@@ -73,9 +73,10 @@ class Level extends Game
         this.addGameObject(playerHealthBar);
         this.player.setHealthBar(playerHealthBar);
         this.addGameObject(this.player);
+        this.player.start();
         this.playerUI = new PlayerUI(this.canvas.width-100,10);
         this.addGameObject(this.playerUI);
-        this.addGameObject(new Button(this.canvas.width/2-50, 10, 100, 30,))
+        this.addGameObject(new Button(this.canvas.width/2-50, 10, 100, 30,'blue', "Pause"));
     }
 }
 

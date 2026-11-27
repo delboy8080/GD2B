@@ -12,8 +12,8 @@ const Images = {
 
 // Create an AudioFiles object to hold the file paths of the audio resources.
 const AudioFiles = {
-  jump: './resources/audio/jump.mp3', // The file path of the jump sound.
-  collect: './resources/audio/collect.mp3', // The file path of the collect sound.
+  shoot: new Audio('./resources/Audio/laser.mp3'), // The file path of the jump sound.
+  collect: new Audio('./resources/audio/pickup.mp3'), // The file path of the collect sound.
   // Add more audio file paths as needed
 };
 

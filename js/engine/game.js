@@ -48,7 +48,6 @@ hide(event) {
   start() {
     this.isRunning = true;
     requestAnimationFrame((timestamp) => this.gameLoop(timestamp));
-    console.log(this.deltaTime); 
   }
 
   // The main game loop, which is called once per frame.

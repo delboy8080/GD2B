@@ -4,14 +4,30 @@ import Physics from "../engine/physics.js";
 import Input from "../engine/input.js";
 import ParticleSystem from "../engine/particleSystem.js"
 import Projectile from "./projectile.js"
-import {Images} from "../engine/resources.js"
+import {Images, AudioFiles} from "../engine/resources.js"
+import Animator from "../engine/Animator.js"
+import Animation from "../engine/Animation.js"
+import {santaRun, santaIdle} from "./SanataAnimations.js"
 class Player extends GameObject
 {
     constructor(x, y, img, gl)
     {
         super(x,y);
-        this.renderer = new Renderer('blue', 35,50, img);
-        this.addComponent(this.renderer);
+        //this.renderer = new Renderer('blue', 35,50, img);
+        //this.addComponent(this.renderer);
+        
+        
+        this.animator = new Animator('blue', 35, 50);
+        this.addComponent(this.animator);
+      
+         let walk = new Animation('blue', 35, 50, santaRun, 11);
+        let idle = new Animation('blue', 35, 50, santaIdle, 16);
+        this.animator.addAnimation("walk", walk);
+        this.animator.addAnimation("idle", idle);
+        this.animator.setAnimation("idle");
+        this.renderer = this.animator;
+        
+        
         this.addComponent(new Physics({x:0, y:0}, {x:0, y:0}));
         this.addComponent(new Input());
         this.tag = "player";
@@ -39,6 +55,7 @@ class Player extends GameObject
             let renderer = this.getComponent(Renderer);
             this.game.addGameObject( new Projectile(this.x + renderer.width/2,
             this.y + renderer.height/2, {x:150*-this.direction,y:0}, Images.enemyProjectile, this));
+            AudioFiles.shoot.play();
         }
     }
     setHealthBar(hb)
@@ -67,8 +84,13 @@ class Player extends GameObject
         
         
     }
+    start()
+    {
+       
+    }
     update(deltaTime)
     {
+        
         const physics = this.getComponent(Physics);
         const input = this.getComponent(Input);
         
@@ -76,14 +98,17 @@ class Player extends GameObject
         {
             physics.velocity.x = -this.speed;
             this.direction=1;
+            this.animator.setAnimation("walk");
         }
         else if(input.isKeyDown('ArrowRight')||input.isKeyDown('KeyD'))
         {
             physics.velocity.x = this.speed;
             this.direction=-1;
+             this.animator.setAnimation("walk");
         }
         else
         {
+             this.animator.setAnimation("idle");
             physics.velocity.x = 0;
         }
         if(input.isKeyDown('Space') && this.isOnPlatform)
@@ -117,6 +142,7 @@ class Player extends GameObject
         {
             if(physics.isColliding(c.getComponent(Physics)))
             {
+                AudioFiles.collect.play();
                 this.score +=10;
                 this.emitParticles(c);
                 this.game.removeGameObject(c);
